@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: Calibri;
+            background-color: darkred;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-top: 20px;
+            font-size: 2.5rem;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0;
+        }
+
+        .book-item {
+            background-color: white;
+            border: 1px solid dashed;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .book-item:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-item h3 {
+            margin-top: 0;
+            font-size: 1.6rem;
+            color: #333;
+        }
+
+        .book-item p {
+            color: #555;
+            font-size: 1rem;
+            margin: 8px 0;
+        }
+
+        .book-item .book-genre {
+            background-color: white
+            color: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .book-item .book-details {
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .book-item .book-details strong {
+            color: #333;
+        }
+
+        .no-books {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>@ViewData["Title"]</h1>
+
+        @if (Model.Books != null && Model.Books.Count > 0)
+        {
+            <div class="book-list">
+                @foreach (var book in Model.Books)
+                {
+                    <div class="book-item">
+                        <h3>@book.Title</h3>
+                        <p><strong>Author:</strong> @book.Author.Name</p>
+                        <p class="book-genre">@book.BookGenre.ToString()</p>
+                        <div class="book-details">
+                            <p><strong>Last Borrowed:</strong> @(book.LastBorrowed?.ToString("yyyy-MM-dd") ?? "Never borrowed")</p>
+                            <p><strong>Last Returned:</strong> @(book.LastReturned?.ToString("yyyy-MM-dd") ?? "Never returned")</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="no-books">No books in the library.</p>
+        }
+    </div>
+
+</body>
+</html>
